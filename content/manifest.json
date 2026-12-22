@@ -59,6 +59,34 @@
         "module-matrix"
       ]
     ],
+    "pipeline": {
+      "label": "CI/CD-Integration",
+      "title": "Vom Pull Request bis zur Freigabe",
+      "example": "Der Warenkorb zeigt den neuen Rabatt. Stimmt auch der Betrag auf der Rechnung?",
+      "trigger": {
+        "title": "GitHub Actions",
+        "text": "Bei einem Push oder Pull Request startet dein Workflow die Tests für den geänderten Code."
+      },
+      "run": {
+        "title": "Playbot in Docker",
+        "text": "Playbot prüft die Konfiguration im Docker-Image deines Teams. Pabot führt unabhängige Tests parallel aus."
+      },
+      "xray": {
+        "title": "Xray für Jira",
+        "text": "Playbot exportiert die Ergebnisse als JSON. Aktivierst du den Upload, sieht dein Team den Status direkt am Testfall in Jira.",
+        "link": "Xray-Export einrichten"
+      },
+      "allure": {
+        "title": "Allure Report",
+        "text": "Verfolge jeden Testschritt mit Status und Dauer. Beim Preisvergleich siehst du, welcher Betrag vom erwarteten Wert abweicht.",
+        "link": "Demolauf #{number} öffnen"
+      },
+      "gate": {
+        "title": "Quality Gate",
+        "text": "Lege den Preisvergleich als Pflichtprüfung fest. Fehlt der Rabatt auf der Rechnung, stoppt die Pipeline das Deployment.",
+        "link": "Pipeline einrichten"
+      }
+    },
     "demo": {
       "run": "38771222987",
       "attempt": 1,
@@ -147,5 +175,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "83ec34a46d95434a6eb9d383c81f89cfa6fcc45f"
+  "source_revision": "ea0662959e8a6f9f162c3df3fe73682df83e806f"
 }
