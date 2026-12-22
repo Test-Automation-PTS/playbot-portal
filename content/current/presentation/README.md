@@ -12,13 +12,14 @@ Entwicklerablauf: **Modul wählen → konfigurieren → Doctor → Tests → Ber
 Framework und Images werden zentral gepflegt; Tests, Testdaten, Seiten,
 Locators und fachliche Keywords gehören in das Kundenprojekt.
 
-## Vom ersten Klick bis zur Rechnung
+## Schnell starten, auch in komplexen Projekten
 
-Ein Beispiel für einen durchgängigen Test ist eine Bestellung. Lege im Browser
-ein Produkt in den Warenkorb und prüfe über die API, ob der Preis stimmt.
-Prüfe [in der Datenbank](../docs/modules.md#datenbanken), ob genau eine Buchung mit dem erwarteten Betrag vorliegt.
-Vergleiche anschließend [Text und Layout der PDF-Rechnung](../docs/modules.md#pdf-comparison-and-masks) mit der Vorlage. So lässt sich eingrenzen, in welchem Schritt die Abweichung
-entstanden ist. Dein Team pflegt die fachlichen Regeln im eigenen Projekt.
+Playbot bietet [15 fertige Module](../docs/modules.md#module-matrix), die du
+nach Bedarf kombinieren kannst. Starte zum Beispiel mit einem Formular im
+[Browser](../docs/modules.md#browser-routing-and-demonstration). Prüfe im selben
+Test, wie die [API](../docs/modules.md#api-testing) antwortet und welche Daten
+deine Anwendung [in der Datenbank](../docs/modules.md#datenbanken) speichert.
+Erzeugt sie ein PDF, kannst du auch [Text und Layout mit einer Vorlage vergleichen](../docs/modules.md#pdf-comparison-and-masks).
 
 ## CI/CD-Pipeline
 
@@ -132,11 +133,16 @@ enthält zwei unsignierte Starter für Windows x64. Du brauchst nur einen davon.
    Anbietern nach. Dazu gehören Python, Node.js, die Testbibliotheken, Chromium
    und die Erweiterungen für das Playbot-Profil. Ein vorhandenes VS Code wird verwendet.
    Für Rechner ohne Internet nimm [Playbot-Offline.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-7e8bc96/Playbot-Offline.exe).
+   Damit sich der Editor auch offline öffnet, installiere VS Code vorab oder
+   lege das Archiv `VSCode-win32-x64.zip` neben die EXE.
    Python, Node.js und Chromium bleiben von deinen Systeminstallationen getrennt.
 2. Der HTML-Bericht zeigt drei Tests der lokalen Notiz-App. Sie prüfen das
    Formular, den Status der API und das Speichern einer Notiz über Web und API.
-3. Ändere in VS Code den Text in `demo.robot`, speichere und starte die EXE
-   erneut. Bei gleicher Playbot-Version behältst du deine Änderungen und die eingerichtete Umgebung.
+3. Playbot installiert alle nötigen Abhängigkeiten automatisch und öffnet VS Code
+   mit einem vorkonfigurierten Profil samt Erweiterungen. Ersetze in `demo.robot`
+   „Hallo Playbot“ durch „Mein erster Test“. Speichere die Datei und starte
+   dieselbe EXE erneut. Bei gleicher Playbot-Version behältst du deine Änderungen
+   und die eingerichtete Umgebung.
 
 Die neue Vorschau verwendet den Ordner `0.0.0.dev1`. Eigene Tests aus der
 Vorschau `0.0.0.dev0` bleiben im alten Ordner und werden nicht automatisch übernommen.
