@@ -23,8 +23,8 @@
       ],
       [
         "Datenbanken",
-        "Prüfe direkt in PostgreSQL, MySQL oder Oracle, ob die Bestellung mit dem richtigen Betrag gespeichert wurde.",
-        "reporting-and-database-capabilities"
+        "Prüfe in PostgreSQL, MySQL oder Oracle, ob die Bestellung genau einmal vorliegt und Betrag und Zahlungsstatus stimmen.",
+        "datenbanken"
       ],
       [
         "JSON & XML",
@@ -33,7 +33,7 @@
       ],
       [
         "PDF-Vergleich",
-        "Vergleiche Rechnungstexte und Layout bis auf den Pixel. Maskiere variable Bereiche wie das Erstellungsdatum.",
+        "Vergleiche Text und Layout deiner Rechnungen. Im PDF-Dashboard siehst du die Vorlage, das Ergebnis und die markierten Unterschiede.",
         "pdf-comparison-and-masks"
       ],
       [
@@ -130,5 +130,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "9d689bacc9587e0fe0a3fbe78c4c2e108d1d7bd3"
+  "source_revision": "1c896d30dbae375cdd0f33a33bc51aa8b84c6bda"
 }
