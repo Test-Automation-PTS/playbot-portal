@@ -145,16 +145,30 @@ test('Build refuses to clear paths outside its generated directory', () => {
   assert.throws(() => build({ output: root }), /dist directory/);
 });
 
+test('The editor opens with a single cross-module test ready for demo.robot', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
+  const html = landingPage(manifest, null, '', escape);
+  const { examplesIntro, examples: [{ code, hint }] } = manifest.landing;
+  assert.match(examplesIntro, /Playbot.*Browser.*API.*Querschnittstest/);
+  assert.ok(html.includes(escape(examplesIntro)));
+  assert.ok(html.includes(`aria-pressed="true" data-hint="${escape(hint)}" data-code="${escape(code)}"`));
+  assert.ok(html.includes(`>${escape(code)}</textarea>`));
+  assert.match(code, /Keys\.Fill Text .*\n +Keys\.Click .*\n +Keys\.Element Text Should Be /);
+  assert.match(code, /API Request +lokal +GET +\/note\n +Should Be Equal /);
+  assert.doesNotMatch(code, /Formular öffnen/);
+  assert.ok(code.split('\n').slice(1).every(line => line.startsWith('    ')));
+});
 test('Windows tutorial and editable examples stay in sync', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
   if (!manifest.landing?.examples) return;
   const html = landingPage(manifest, null, '', String);
   const guide = readFileSync(join(root, 'content/current/presentation/README.md'), 'utf8').replaceAll('\r\n', '\n');
   assert.match(html, /href="presentation\/index.html#dein-erster-eigener-test"/);
-  assert.ok(guide.includes(manifest.landing.examples[0].code));
-  assert.equal(html.match(/data-code=/g).length, 3);
-  for (const {code} of manifest.landing.examples) {
+  const { examples } = manifest.landing;
+  assert.ok(guide.includes(examples.find(example => example.label === 'Schaltfläche').code));
+  assert.equal(html.match(/data-code=/g).length, examples.length);
+  for (const {code} of examples) {
     assert.ok(html.includes(code));
-    assert.match(code, /\n    Formular öffnen\n    Browser\./);
+    assert.doesNotMatch(code, /^\*\*\*/m);
   }
 });

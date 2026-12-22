@@ -21,6 +21,12 @@ Test, wie die [API](../docs/modules.md#api-testing) antwortet und welche Daten
 deine Anwendung [in der Datenbank](../docs/modules.md#datenbanken) speichert.
 Erzeugt sie ein PDF, kannst du auch [Text und Layout mit einer Vorlage vergleichen](../docs/modules.md#pdf-comparison-and-masks).
 
+Im [Querschnittstest „Browser & API“](https://test-automation-pts.github.io/playbot-portal/#mitmachen)
+speicherst du die Notiz „Milch kaufen“ im Browser. Playbot prüft, ob die App
+genau diesen Text anzeigt und die API ihn über `GET /note` zurückgibt.
+Die Windows-Demo lädt beide Module. Du kannst ihre Methoden direkt in
+`demo.robot` verwenden.
+
 ## CI/CD-Pipeline
 
 Angenommen, dein Team ändert die Rabattberechnung. Ein Test vergleicht den

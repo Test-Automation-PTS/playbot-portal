@@ -4,7 +4,13 @@
   "repository": "Test-Automation-PTS/playbot-portal",
   "url": "https://test-automation-pts.github.io/playbot-portal/",
   "landing": {
+    "examplesIntro": "Mit Playbot prüfst du Browser und API in einem Querschnittstest. Die Methoden beider Module kannst du direkt in der Demo verwenden.",
     "examples": [
+      {
+        "label": "Browser & API",
+        "hint": "Speichere eine Notiz im Browser und prüfe, ob die API denselben Text zurückgibt.",
+        "code": "Browser und API zeigen dieselbe Notiz\n    [Teardown]    Close Browser Session\n    VAR    ${text}    Milch kaufen\n    Open Browser Session\n    Browser.New Page    ${URL}\n    Keys.Fill Text    css=#note    ${text}\n    Keys.Click    css=button\n    Keys.Element Text Should Be    css=#result    ${text}\n    ${antwort}=    API Request    lokal    GET    /note\n    Should Be Equal    ${antwort.json()}[text]    ${text}"
+      },
       {
         "label": "Schaltfläche",
         "hint": "Prüfe die Beschriftung der Schaltfläche.",
@@ -177,5 +183,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "cc2ba1b438d38309852a98fd26d2dc61e83c6716"
+  "source_revision": "7b44c5efa09f5aba06e7f2585b0095470105c919"
 }
