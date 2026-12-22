@@ -130,7 +130,7 @@ export function build({ content = join(root, 'content'), output = join(root, 'di
   }
   for (const name of ['style.css', 'app.js', 'landing.css', 'playbot.svg',
     'manrope.woff2', 'manrope-bold.woff2', 'manrope-extrabold.woff2', 'manrope-license.txt',
-    'robotframework.svg', 'python.svg', 'openapiinitiative.svg', 'docker.svg', 'githubactions.svg']) {
+    'robotframework.svg', 'python.svg', 'openapiinitiative.svg', 'docker.svg', 'githubactions.svg', 'xray.svg']) {
     write('assets/' + name, readFileSync(join(root, 'assets', name)));
   }
   write('.nojekyll', '');

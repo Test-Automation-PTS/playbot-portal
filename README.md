@@ -44,8 +44,9 @@ artifact is temporary. Replace the build link when a new package ships.
 Release archives retain their technical entry pages.
 
 The landing page hosts Manrope locally under the [SIL Open Font License](assets/manrope-license.txt).
-The five technology marks come from [Simple Icons 16.41.0](https://simpleicons.org/)
-(CC0). No fonts or scripts are fetched from third parties at runtime.
+Five technology marks come from [Simple Icons 16.41.0](https://simpleicons.org/)
+(CC0). The monochrome Xray symbol uses the [official Xray logo](https://www.getxray.app/wp-content/uploads/2026/08/Xray-Logo-by-Sembi.svg).
+No fonts or scripts are fetched from third parties at runtime.
 
 The framework's `Public developer portal` workflow validates the export on PRs
 and retains it as a review artifact. Its presentation skill prepares a companion
