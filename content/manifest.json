@@ -4,6 +4,23 @@
   "repository": "Test-Automation-PTS/playbot-portal",
   "url": "https://test-automation-pts.github.io/playbot-portal/",
   "landing": {
+    "examples": [
+      {
+        "label": "Schaltfläche",
+        "hint": "Prüfe die Beschriftung der Schaltfläche.",
+        "code": "Der Button zeigt Speichern\n    [Teardown]    Browser.Close Browser    ALL\n    Formular öffnen\n    Browser.Get Text    button    ==    Speichern"
+      },
+      {
+        "label": "Eingabefeld",
+        "hint": "Lies den Wert des Eingabefelds vor dem ersten Eintrag.",
+        "code": "Das Textfeld ist leer\n    [Teardown]    Browser.Close Browser    ALL\n    Formular öffnen\n    Browser.Get Property    css=#note    value    ==    ${EMPTY}"
+      },
+      {
+        "label": "Notiz",
+        "hint": "Fülle das Feld aus, speichere und vergleiche die Bestätigung mit deiner Eingabe.",
+        "code": "Meine Notiz erscheint\n    [Teardown]    Browser.Close Browser    ALL\n    Formular öffnen\n    Browser.Fill Text    css=#note    Hallo Welt\n    Browser.Click    button\n    Browser.Get Text    css=#result    ==    Hallo Welt"
+      }
+    ],
     "headline": [
       "Mehr testen.",
       "Weniger Aufwand."
@@ -130,5 +147,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "9d689bacc9587e0fe0a3fbe78c4c2e108d1d7bd3"
+  "source_revision": "ad31f156a490da025082f6d3d947677464573faf"
 }

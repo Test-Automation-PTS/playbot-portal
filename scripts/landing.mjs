@@ -61,6 +61,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
   <link rel="preload" href="assets/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/landing.css">
   <script defer src="assets/app.js"></script>
+  <script defer src="assets/workshop.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -93,6 +94,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
     <div class="tech"><ul class="wrap" aria-label="Technologien und Integrationen">
       ${Object.entries(technologies).map(([name,label]) => `<li><img src="assets/${name}.svg" alt="" width="30" height="30">${label}</li>`).join('')}
     </ul></div>
+    ${workshop(manifest.landing.examples, esc)}
     <section class="wrap band" id="funktionen">
       <p class="kicker">Funktionen</p>
       <h2>Vom ersten Klick bis zur Rechnung</h2>
@@ -131,6 +133,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
         </div>
         <ol>${windows.steps.map(([title,desc])=>`<li><h3>${esc(title)}</h3><p>${esc(desc)}</p></li>`).join('')}</ol>
         <a class="more" href="${releases}/tag/${windows.previewTag}">Anleitung und Prüfsummen ${icon('open')}</a>
+        <a class="more" href="presentation/index.html#dein-erster-eigener-test">Tutorial mit Screenshots ${icon('arrow')}</a>
       </div>
     </section>
     <section class="next"><div class="wrap">
@@ -150,4 +153,27 @@ export function landingPage(manifest, archive, versionOptions, esc) {
     <select aria-label="Version ansehen" id="version" data-clear-hash>${versionOptions}</select>
   </div></footer>
 </body></html>`;
+}
+
+function workshop(examples, esc) {
+  if (!examples?.length) return '';
+  return `<section class="workshop" id="mitmachen" aria-labelledby="work-title">
+    <div class="wrap band">
+      <div>
+        <p class="kicker">Robot Framework · Zum Mitmachen</p>
+        <h2 id="work-title">Schreib deinen ersten Test</h2>
+        <p>Was möchtest du in der Notiz-App prüfen? Wähle ein Beispiel und ändere den Code direkt im Editor.</p>
+        <div class="choices" role="group" aria-label="Testbeispiel">
+          ${examples.map(({label,hint,code},i)=>`<button aria-pressed="${i===0}" data-hint="${esc(hint)}" data-code="${esc(code)}">${esc(label)}</button>`).join('')}
+        </div>
+        <a class="more" href="presentation/index.html#dein-erster-eigener-test">Vom Download zum ersten Test ${icon('arrow')}</a>
+      </div>
+      <div class="robot-editor">
+        <div class="filebar"><strong>demo.robot</strong><button data-replay>Neu tippen</button><button data-copy>Kopieren</button></div>
+        <p aria-live="polite">${esc(examples[0].hint)}</p>
+        <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Robot-Test bearbeiten" rows="8">${esc(examples[0].code)}</textarea>
+        <div role="status">Unter *** Test Cases *** einfügen und die EXE erneut starten.</div>
+      </div>
+    </div>
+  </section>`;
 }

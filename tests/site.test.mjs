@@ -124,3 +124,17 @@ test('Complete documentation builds with valid local links, images, anchors and 
 test('Build refuses to clear paths outside its generated directory', () => {
   assert.throws(() => build({ output: root }), /dist directory/);
 });
+
+test('Windows tutorial and editable examples stay in sync', () => {
+  const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
+  if (!manifest.landing?.examples) return;
+  const html = landingPage(manifest, null, '', String);
+  const guide = readFileSync(join(root, 'content/current/presentation/README.md'), 'utf8');
+  assert.match(html, /href="presentation\/index.html#dein-erster-eigener-test"/);
+  assert.ok(guide.includes(manifest.landing.examples[0].code));
+  assert.equal(html.match(/data-code=/g).length, 3);
+  for (const {code} of manifest.landing.examples) {
+    assert.ok(html.includes(code));
+    assert.match(code, /\n    Formular öffnen\n    Browser\./);
+  }
+});
