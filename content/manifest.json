@@ -22,10 +22,10 @@
       }
     ],
     "headline": [
-      "Mehr testen.",
-      "Weniger Aufwand."
+      "Dein erster Test.",
+      "In 3 Minuten."
     ],
-    "summary": "Mit Playbot testest du Weboberflächen, APIs, Datenbanken und PDFs in einem Durchlauf. Wiederhole deine Tests bei jedem Release und sieh im Bericht, wo etwas abweicht.",
+    "summary": "Ein Framework für alle gängigen Testbereiche. Optimiert für moderne CI/CD-Pipelines. Einfach einsteigen, direkt Tests schreiben.",
     "team": "Playbot und die Docker-Images werden zentral gepflegt. Dein Team behält Tests, Testdaten und fachliche Regeln im eigenen Projekt.",
     "capabilities": [
       [
