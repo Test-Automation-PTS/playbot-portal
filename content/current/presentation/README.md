@@ -35,12 +35,14 @@ Ein rotes Rechteck wurde blau. Playbot markiert die 12.544 geänderten Pixel. De
 
 ## Windows-Schnellstart (Unreleased)
 
-Die [Anleitung für Windows x64](https://github.com/Test-Automation-PTS/playbot/blob/d0d298844accde3855543c726e64e17c73184980/starter/README.md)
-erfordert privaten GitHub-Zugriff. Der Starter ist eine Vorschau und gehört
-noch zu keinem veröffentlichten Release.
+Melde dich mit einem GitHub-Konto an, das Zugriff auf das private Playbot-Projekt
+hat. Die [Windows-Vorschau mit Anleitung und Prüfsummen](https://github.com/Test-Automation-PTS/playbot/releases/tag/windows-preview-d0d2988)
+enthält zwei unsignierte Starter für Windows x64. Du brauchst nur einen davon.
 
-1. Entpacke das Testpaket und öffne die Online- oder Offline-EXE. Python,
-   Node.js und Chromium bleiben von deinen Systeminstallationen getrennt.
+1. Lade [Playbot-Online.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-d0d2988/Playbot-Online.exe)
+   oder für einen PC ohne Internet [Playbot-Offline.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-d0d2988/Playbot-Offline.exe)
+   herunter. Öffne die EXE, um die Installation und die ersten Tests zu starten.
+   Python, Node.js und Chromium bleiben von deinen Systeminstallationen getrennt.
 2. Der HTML-Bericht zeigt drei Tests der lokalen Notiz-App. Sie prüfen das
    Formular, den Status der API und das Speichern einer Notiz über Web und API.
 3. Ändere in VS Code den Text in `demo.robot`, speichere und starte die EXE

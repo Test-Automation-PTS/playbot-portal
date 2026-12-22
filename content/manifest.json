@@ -61,24 +61,23 @@
       }
     },
     "windows": {
-      "title": "Dein erster Test per Doppelklick",
-      "availability": "Die Vorschau ist noch kein offizielles Release. Für die Anleitung und das zeitlich begrenzt verfügbare Testpaket brauchst du Zugriff auf das private GitHub-Projekt.",
-      "build": "https://github.com/Test-Automation-PTS/playbot/actions/runs/51018863005",
+      "title": "Playbot installieren",
+      "availability": "Melde dich für den Download mit einem GitHub-Konto an, das Zugriff auf das private Playbot-Projekt hat.",
+      "previewTag": "windows-preview-d0d2988",
       "steps": [
         [
-          "Starter auswählen",
-          "Lade unter „Artifacts“ das Paket „release-evidence-windows“ herunter. Entpacke es und öffne Playbot-Online.exe oder Playbot-Offline.exe. Python, Node.js und Chromium bleiben von deinen Systeminstallationen getrennt."
+          "Installation starten",
+          "Öffne nach dem Download Playbot-Online.exe. Für einen PC ohne Internet wähle die Offline-Version und öffne Playbot-Offline.exe."
         ],
         [
-          "Drei Tests verfolgen",
-          "Playbot prüft das Formular einer lokalen Notiz-App, den API-Status und ob die eingegebene Notiz wirklich gespeichert wurde. Der HTML-Bericht öffnet sich automatisch."
+          "Testbericht ansehen",
+          "Playbot richtet sich ein und prüft das Formular, die API und das Speichern einer Notiz in einer lokalen App. Der Bericht mit allen drei Ergebnissen öffnet sich automatisch."
         ],
         [
-          "Ändern und neu starten",
-          "Ersetze in VS Code in demo.robot „Hallo Playbot“ durch „Mein erster Test“. Speichere und öffne dieselbe EXE erneut. Deine Änderungen bleiben bei gleicher Playbot-Version erhalten."
+          "Test ändern und wiederholen",
+          "Ersetze in VS Code in der Datei demo.robot „Hallo Playbot“ durch „Mein erster Test“. Speichere die Datei und öffne dieselbe EXE erneut."
         ]
-      ],
-      "guide": "https://github.com/Test-Automation-PTS/playbot/blob/d0d298844accde3855543c726e64e17c73184980/starter/README.md"
+      ]
     }
   },
   "releases": [
@@ -131,5 +130,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "e5364bd96f3c08e2e649eb79d27dfecc5159a8ac"
+  "source_revision": "9d689bacc9587e0fe0a3fbe78c4c2e108d1d7bd3"
 }

@@ -1,6 +1,7 @@
 const icons = {
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   open: '<path d="M5 19 19 5M6 5h13v13"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
   book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
   play: '<path fill="currentColor" d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20Z"/>',
   browser: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.2M9 6.5h.2m0 8 2 2 4-4"/>',
@@ -43,11 +44,11 @@ function demoPanel(kind, demo, archive, esc) {
 
 export function landingPage(manifest, archive, versionOptions, esc) {
   const { headline, summary, capabilities, demo, windows } = manifest.landing;
-  const github = value => {
-    const url = new URL(value);
-    if (url.origin !== 'https://github.com' || !url.pathname.startsWith('/Test-Automation-PTS/playbot/')) throw new Error('Invalid Windows preview URL');
-    return esc(url.href);
-  };
+  if (typeof windows.previewTag !== 'string' || !/^windows-preview-[a-f0-9]{7,40}$/.test(windows.previewTag)) {
+    throw new Error('Invalid Windows preview tag');
+  }
+  const releases = 'https://github.com/Test-Automation-PTS/playbot/releases';
+  const download = `${releases}/download/${windows.previewTag}`;
   return `<!doctype html>
 <html lang="de">
 <head>
@@ -124,11 +125,12 @@ export function landingPage(manifest, archive, versionOptions, esc) {
         <p class="kicker">Windows x64 · Vorschau</p>
         <h2>${esc(windows.title)}</h2>
         <p>${esc(windows.availability)}</p>
-        <ol>${windows.steps.map(([title,desc])=>`<li><h3>${esc(title)}</h3><p>${esc(desc)}</p></li>`).join('')}</ol>
         <div class="actions">
-          <a class="action primary" href="${github(windows.build)}">Zum Windows-Build ${icon('open')}</a>
-          <a class="more" href="${github(windows.guide)}">Anleitung ${icon('open')}</a>
+          <a class="action primary" href="${download}/Playbot-Online.exe">${icon('download')} Playbot herunterladen</a>
+          <a class="action secondary" href="${download}/Playbot-Offline.exe">${icon('download')} Offline-Version<span class="sr"> herunterladen</span></a>
         </div>
+        <ol>${windows.steps.map(([title,desc])=>`<li><h3>${esc(title)}</h3><p>${esc(desc)}</p></li>`).join('')}</ol>
+        <a class="more" href="${releases}/tag/${windows.previewTag}">Anleitung und Prüfsummen ${icon('open')}</a>
       </div>
     </section>
     <section class="next"><div class="wrap">

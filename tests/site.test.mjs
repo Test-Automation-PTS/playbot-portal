@@ -50,11 +50,27 @@ test('Current overview retains public examples and identifies the private Window
   assert.doesNotMatch(html, /href="(?:null|undefined|allure\/|pdf\/)/);
   assert.match(html, /Windows x64 · Vorschau/);
   assert.match(html, /<img src="assets\/xray\.svg"[^>]*>Xray<\/li>/);
-  assert.match(html, /privat.*GitHub/);
+  assert.match(html, /GitHub.*privat/);
   assert.match(html, /demo\.robot/);
   assert.match(html, /erneut/);
-  manifest.landing.windows.build = 'https://other.invalid';
-  assert.throws(() => landingPage(manifest, null, '', String), /Invalid Windows/);
+});
+test('Windows quickstart downloads individual private EXEs before the installation steps', t => {
+  const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
+  if (!manifest.landing) return t.skip('Legacy framework export');
+  const { windows } = manifest.landing;
+  const html = landingPage(manifest, null, '', String).split('id="schnellstart">')[1].split('</section>')[0];
+  const releases = 'https://github.com/Test-Automation-PTS/playbot/releases';
+  const download = `${releases}/download/${windows.previewTag}`;
+  assert.ok(html.includes(`class="action primary" href="${download}/Playbot-Online.exe"`));
+  assert.ok(html.includes(`href="${download}/Playbot-Offline.exe"`));
+  assert.ok(html.includes(`href="${releases}/tag/${windows.previewTag}"`));
+  assert.ok(html.indexOf('Playbot-Online.exe') < html.indexOf('<ol>'));
+  assert.match(html, /Installation starten/);
+  assert.doesNotMatch(html, /Doppelklick|Artifacts|release-evidence|Entpacke|actions\/runs|Zum Windows-Build/i);
+  for (const tag of ['https://other.invalid', '../other', 'windows-preview-1234567?token=x', 'v0.6.1', undefined]) {
+    windows.previewTag = tag;
+    assert.throws(() => landingPage(manifest, null, '', String), /Invalid Windows/);
+  }
 });
 test('Allure/PDF provenance mismatch is rejected, stale publication metadata is ignored', () => {
   const folder = mkdtempSync(join(tmpdir(), 'playbot-portal-test-'));
@@ -101,7 +117,7 @@ test('Complete documentation builds with valid local links, images, anchors and 
     assert.match(home, /playbot-demo-reports\/runs\/\d+-\d+\/pdf\/#/);
   }
   for (const file of files.filter(path => path.startsWith('versions'))) {
-    assert.doesNotMatch(readFileSync(join(dist,file), 'utf8'), /Windows-Schnellstart|release-evidence-windows|landing\.css/);
+    assert.doesNotMatch(readFileSync(join(dist,file), 'utf8'), /Windows-Schnellstart|release-evidence-windows|Playbot-(Online|Offline)\.exe|landing\.css/);
   }
   assert.match(readFileSync(join(dist, 'versions/0.4.0/reports.html'), 'utf8'), /kein zugeordneter Bericht/);
 });
