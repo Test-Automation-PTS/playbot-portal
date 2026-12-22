@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { build, renderMarkdown, readReport, reportForVersion, root } from '../scripts/build.mjs';
+import { build, demoArchive, renderMarkdown, readReport, reportForVersion, root } from '../scripts/build.mjs';
+import { landingPage } from '../scripts/landing.mjs';
 
 test('Markdown keeps code literal, disallows scripts and rewrites local documentation links', () => {
   const html = renderMarkdown('# Module\n\n# Module\n\n[Docs](../docs/modules.md#api-testing)\n\n<script>alert(1)</script>\n\n[x](javascript:alert(1))\n\n```bash\n<image> --config <path>\n```');
@@ -17,6 +18,42 @@ test('Release report selection never substitutes another version', () => {
   const reports = [{ version: '0.6.1', run: '59' }, { version: '0.5.0', run: '43' }];
   assert.equal(reportForVersion(reports, '0.4.0'), undefined);
   assert.equal(reportForVersion(reports, '0.5.0').run, '43');
+});
+test('Illustrations link only to the same archived attempt, version and PDF example', () => {
+  const source = mkdtempSync(join(tmpdir(), 'playbot-example-'));
+  const demo = { run:'59', attempt:2, number:10, version:'0.6.1', pdf:{test:'color'} };
+  const run = join(source, 'runs/59-2');
+  try {
+    assert.equal(demoArchive(demo, source), null);
+    mkdirSync(join(run, 'allure/widgets'), { recursive:true });
+    mkdirSync(join(run, 'pdf'));
+    for (const name of ['pdf/index.html', 'allure/index.html']) writeFileSync(join(run,name), '');
+    writeFileSync(join(run, 'allure/widgets/environment.json'), JSON.stringify([
+      {name:'Playbot.version',values:['0.6.1']}, {name:'Customer.commit',values:['abc']}, {name:'GitHub.run',values:['59']}
+    ]));
+    writeFileSync(join(run, 'allure/widgets/summary.json'), '{}');
+    writeFileSync(join(run, 'pdf/results.json'), JSON.stringify({
+      version:'0.6.1', commit:'abc', run_url:'https://github.com/demo/actions/runs/59', cases:[{id:'color'}]
+    }));
+    assert.equal(demoArchive(demo, source), 'runs/59-2/');
+    assert.equal(demoArchive({...demo, attempt:1}, source), null);
+    assert.equal(demoArchive({...demo, pdf:{test:'different'}}, source), null);
+    assert.throws(() => demoArchive({...demo, version:'0.4.0'}, source), /illustrated run/);
+    assert.throws(() => demoArchive({...demo, run:'../59'}, source), /Invalid demo/);
+  } finally { rmSync(source, { recursive:true, force:true }); }
+});
+test('Current overview retains public examples and identifies the private Windows preview', t => {
+  const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
+  if (!manifest.landing) return t.skip('Legacy framework export');
+  const html = landingPage(manifest, null, '', String);
+  assert.match(html, /Originalbericht ist im Archiv nicht verfügbar/);
+  assert.doesNotMatch(html, /href="(?:null|undefined|allure\/|pdf\/)/);
+  assert.match(html, /Windows x64 · Vorschau/);
+  assert.match(html, /privat.*GitHub/);
+  assert.match(html, /demo\.robot/);
+  assert.match(html, /erneut/);
+  manifest.landing.windows.build = 'https://other.invalid';
+  assert.throws(() => landingPage(manifest, null, '', String), /Invalid Windows/);
 });
 test('Allure/PDF provenance mismatch is rejected, stale publication metadata is ignored', () => {
   const folder = mkdtempSync(join(tmpdir(), 'playbot-portal-test-'));
@@ -57,6 +94,14 @@ test('Complete documentation builds with valid local links, images, anchors and 
   }
   assert.ok(files.length >= 40);
   assert.deepEqual(missing, []);
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  if (JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8')).landing) {
+    assert.match(home, /Kein lokaler Bericht verfügbar/);
+    assert.match(home, /playbot-demo-reports\/runs\/\d+-\d+\/pdf\/#/);
+  }
+  for (const file of files.filter(path => path.startsWith('versions'))) {
+    assert.doesNotMatch(readFileSync(join(dist,file), 'utf8'), /Windows-Schnellstart|release-evidence-windows|landing\.css/);
+  }
   assert.match(readFileSync(join(dist, 'versions/0.4.0/reports.html'), 'utf8'), /kein zugeordneter Bericht/);
 });
 test('Build refuses to clear paths outside its generated directory', () => {

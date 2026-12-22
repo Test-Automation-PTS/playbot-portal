@@ -1,6 +1,6 @@
 # Playbot – Entwickler-Einstieg und Release-Überblick
 
-**Stand: 17. September 2026 · Aktuelles Release: 0.6.1**
+**Stand: 22. Dezember 2026 · Aktuelles Release: 0.6.1**
 
 [Öffentliches Entwicklerportal](https://test-automation-pts.github.io/playbot-portal/)
 · [Allure](https://test-automation-pts.github.io/playbot-portal/allure/)
@@ -11,6 +11,40 @@ Datenbanken und Dokumentvergleiche. Der Einstieg folgt dem tatsächlichen
 Entwicklerablauf: **Modul wählen → konfigurieren → Doctor → Tests → Berichte**.
 Framework und Images werden zentral gepflegt; Tests, Testdaten, Seiten,
 Locators und fachliche Keywords gehören in das Kundenprojekt.
+
+## Vom ersten Klick bis zur Rechnung
+
+Ein Beispiel für einen durchgängigen Test ist eine Bestellung. Lege im Browser
+ein Produkt in den Warenkorb und prüfe über die API, ob der Preis stimmt.
+Vergleiche anschließend den Datenbankeintrag und die PDF-Rechnung mit den
+erwarteten Werten. So lässt sich eingrenzen, in welchem Schritt die Abweichung
+entstanden ist. Dein Team pflegt die fachlichen Regeln im eigenen Projekt.
+
+## Zwei Einblicke in den Demolauf 67
+
+Beide Bilder stammen aus demselben öffentlichen Lauf vom 15. Oktober 2026
+mit Playbot 0.6.1 (GitHub-Lauf 38771222987, Versuch 1).
+
+![Allure-Übersicht von Lauf 67 mit 91 bestandenen Tests, sieben Testsuiten und dem Verlauf früherer Läufe.](images/allure-67.png)
+
+Im Demolauf bestanden alle 91 Tests. Öffne in Allure eine der sieben Testsuiten und verfolge die einzelnen Schritte samt Status und Dauer.
+
+![PDF-Vergleich in Lauf 67 mit rotem Sollwert, blauem Istwert und markierter Abweichung.](images/pdf-67.png)
+
+Ein rotes Rechteck wurde blau. Playbot markiert die 12.544 geänderten Pixel. Der Test ist grün, weil er genau diesen Unterschied erkennen sollte.
+
+## Windows-Schnellstart (Unreleased)
+
+Die [Anleitung für Windows x64](https://github.com/Test-Automation-PTS/playbot/blob/d0d298844accde3855543c726e64e17c73184980/starter/README.md)
+erfordert privaten GitHub-Zugriff. Der Starter ist eine Vorschau und gehört
+noch zu keinem veröffentlichten Release.
+
+1. Entpacke das Testpaket und öffne die Online- oder Offline-EXE. Python,
+   Node.js und Chromium bleiben von deinen Systeminstallationen getrennt.
+2. Der HTML-Bericht zeigt drei Tests der lokalen Notiz-App. Sie prüfen das
+   Formular, den Status der API und das Speichern einer Notiz über Web und API.
+3. Ändere in VS Code den Text in `demo.robot`, speichere und starte die EXE
+   erneut. Bei gleicher Playbot-Version behältst du deine Änderungen.
 
 ## Unreleased: Parallele E2E-Stage mit Zusammenfassung
 

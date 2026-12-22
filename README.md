@@ -35,6 +35,18 @@ The framework's `playbot-presentation` skill and MR checklist maintain this
 contract. Private source links are labeled; public documentation is rendered
 locally and does not depend on GitHub authentication.
 
+The current homepage reads `landing` from the framework's
+`presentation/portal.json`. Its sample screenshots and links refer to the
+same archived run and attempt, independently of the latest dashboard.
+Update the two screenshots, descriptions and run identifiers together.
+Windows preview links require access to the private project. The build
+artifact is temporary. Replace the build link when a new package ships.
+Release archives retain their technical entry pages.
+
+The landing page hosts Manrope locally under the [SIL Open Font License](assets/manrope-license.txt).
+The five technology marks come from [Simple Icons 16.41.0](https://simpleicons.org/)
+(CC0). No fonts or scripts are fetched from third parties at runtime.
+
 The framework's `Public developer portal` workflow validates the export on PRs
 and retains it as a review artifact. Its presentation skill prepares a companion
 portal MR with the exported changes and cross-links both MRs. Merging that portal
