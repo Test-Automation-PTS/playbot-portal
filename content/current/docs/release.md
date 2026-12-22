@@ -2,6 +2,14 @@
 
 Use this page to publish or roll back a Playbot version.
 
+The Windows starter workflow builds the wheel and both installers from the same
+revision. Run it manually before tagging. Check first and repeat launches on
+clean Windows with networking disabled for the offline variant. Review signing
+and redistribution permissions for bundled dependencies before distribution.
+The release workflow requires both smoke tests before publishing images and
+attaches the installers and wheel to the private release with SHA256SUMS.
+The optional VS Code archive remains separate.
+
 ## 1. Prepare
 
 Choose a semantic version and review migration impact. A released tag and image
