@@ -71,7 +71,7 @@ function pipelineSection(pipeline, demo, archive, esc) {
 }
 
 export function landingPage(manifest, archive, versionOptions, esc) {
-  const { headline, summary, capabilities, pipeline, demo, windows } = manifest.landing;
+  const { headline, summary, capabilitiesTitle, capabilitiesIntro, capabilities, pipeline, demo, windows } = manifest.landing;
   if (typeof windows.previewTag !== 'string' || !/^windows-preview-[a-f0-9]{7,40}$/.test(windows.previewTag)) {
     throw new Error('Invalid Windows preview tag');
   }
@@ -126,8 +126,8 @@ export function landingPage(manifest, archive, versionOptions, esc) {
     ${workshop(manifest.landing.examples, esc)}
     <section class="wrap band" id="funktionen">
       <p class="kicker">Funktionen</p>
-      <h2>Vom ersten Klick bis zur Rechnung</h2>
-      <p class="sub">So kannst du mit Playbot eine Bestellung durchgängig prüfen.</p>
+      <h2>${esc(capabilitiesTitle ?? 'Playbot-Module')}</h2>
+      ${capabilitiesIntro ? `<p class="sub">${esc(capabilitiesIntro)}</p>` : ''}
       <div class="features">
         ${capabilities.map(([title,text,anchor], i) => `<a class="feature ${capabilityIcons[i]}" href="${pipeline && capabilityIcons[i] === 'ci' ? '#cicd' : 'docs/modules.html#' + esc(anchor)}">
           <span>${icon(capabilityIcons[i])}</span>${icon('arrow')}

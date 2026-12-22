@@ -27,30 +27,32 @@
     ],
     "summary": "Ein Framework für alle gängigen Testbereiche. Optimiert für moderne CI/CD-Pipelines. Einfach einsteigen, direkt Tests schreiben.",
     "team": "Playbot und die Docker-Images werden zentral gepflegt. Dein Team behält Tests, Testdaten und fachliche Regeln im eigenen Projekt.",
+    "capabilitiesTitle": "Schnell starten, auch in komplexen Projekten",
+    "capabilitiesIntro": "Mit 15 fertigen Modulen testest du einzelne Funktionen oder ganze Abläufe über mehrere Systeme hinweg.",
     "capabilities": [
       [
         "Browser & Web",
-        "Spiele eine Bestellung im Browser durch. Mit Playwright prüfst du, ob Warenkorb, Preis und Bestätigung zusammenpassen.",
+        "Automatisiere mit Playwright ganze Abläufe im Browser. Prüfe Eingaben, Fehlermeldungen und Seitenwechsel.",
         "browser-routing-and-demonstration"
       ],
       [
         "APIs & Mocks",
-        "Prüfe Antworten gegen OpenAPI und simuliere mit WireMock, was passiert, wenn der Zahlungsdienst ausfällt.",
+        "Prüfe API-Antworten anhand deiner OpenAPI-Spezifikation. Simuliere mit WireMock langsame oder ausgefallene Dienste.",
         "api-testing"
       ],
       [
         "Datenbanken",
-        "Prüfe in PostgreSQL, MySQL oder Oracle, ob die Bestellung genau einmal vorliegt und Betrag und Zahlungsstatus stimmen.",
+        "Prüfe in PostgreSQL, MySQL oder Oracle, ob deine Anwendung Datensätze wie erwartet anlegt, ändert oder löscht.",
         "datenbanken"
       ],
       [
         "JSON & XML",
-        "Vergleiche Bestelldaten Feld für Feld. Blende wechselnde Zeitstempel gezielt aus, damit der falsche Preis auffällt.",
+        "Vergleiche JSON- und XML-Daten Feld für Feld. Blende Werte aus, die sich bei jedem Testlauf ändern, etwa Zeitstempel.",
         "json-and-xml-comparison"
       ],
       [
         "PDF-Vergleich",
-        "Vergleiche Text und Layout deiner Rechnungen. Im PDF-Dashboard siehst du die Vorlage, das Ergebnis und die markierten Unterschiede.",
+        "Vergleiche Text und Layout von PDF-Dokumenten mit einer Vorlage. Das PDF-Dashboard markiert die Unterschiede.",
         "pdf-comparison-and-masks"
       ],
       [
@@ -112,7 +114,7 @@
       "steps": [
         [
           "Installation starten",
-          "Öffne Playbot-Online.exe (unter 1 MB). Beim ersten Start lädt sie mehrere hundert MB aus offiziellen Quellen nach. Ohne Internet nutze Playbot-Offline.exe."
+          "Öffne Playbot-Online.exe (unter 1 MB). Beim ersten Start lädt sie mehrere hundert MB aus offiziellen Quellen nach. Ohne Internet nutze Playbot-Offline.exe. Fehlt VS Code, lege VSCode-win32-x64.zip neben die Offline-EXE."
         ],
         [
           "Testbericht ansehen",
@@ -120,7 +122,7 @@
         ],
         [
           "Test ändern und wiederholen",
-          "Ersetze in VS Code in der Datei demo.robot „Hallo Playbot“ durch „Mein erster Test“. Speichere die Datei und öffne dieselbe EXE erneut."
+          "Playbot installiert alle nötigen Abhängigkeiten automatisch und öffnet VS Code mit einem vorkonfigurierten Profil samt Erweiterungen. Ersetze in demo.robot „Hallo Playbot“ durch „Mein erster Test“. Speichere die Datei und starte dieselbe EXE erneut."
         ]
       ]
     }
@@ -175,5 +177,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "ea0662959e8a6f9f162c3df3fe73682df83e806f"
+  "source_revision": "cc2ba1b438d38309852a98fd26d2dc61e83c6716"
 }
