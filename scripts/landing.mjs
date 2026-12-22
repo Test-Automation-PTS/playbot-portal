@@ -123,7 +123,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
     <div class="tech"><ul class="wrap" aria-label="Technologien und Integrationen">
       ${Object.entries(technologies).map(([name,label]) => `<li><img src="assets/${name}.svg" alt="" width="30" height="30">${label}</li>`).join('')}
     </ul></div>
-    ${workshop(manifest.landing.examples, esc)}
+    ${workshop(manifest.landing, esc)}
     <section class="wrap band" id="funktionen">
       <p class="kicker">Funktionen</p>
       <h2>${esc(capabilitiesTitle ?? 'Playbot-Module')}</h2>
@@ -185,14 +185,14 @@ export function landingPage(manifest, archive, versionOptions, esc) {
 </body></html>`;
 }
 
-function workshop(examples, esc) {
+function workshop({ examples, examplesIntro }, esc) {
   if (!examples?.length) return '';
   return `<section class="workshop" id="mitmachen" aria-labelledby="work-title">
     <div class="wrap band">
       <div>
         <p class="kicker">Robot Framework · Zum Mitmachen</p>
         <h2 id="work-title">Schreib deinen ersten Test</h2>
-        <p>Was möchtest du in der Notiz-App prüfen? Wähle ein Beispiel und ändere den Code direkt im Editor.</p>
+        <p>${esc(examplesIntro)}</p>
         <div class="choices" role="group" aria-label="Testbeispiel">
           ${examples.map(({label,hint,code},i)=>`<button aria-pressed="${i===0}" data-hint="${esc(hint)}" data-code="${esc(code)}">${esc(label)}</button>`).join('')}
         </div>
@@ -201,8 +201,8 @@ function workshop(examples, esc) {
       <div class="robot-editor">
         <div class="filebar"><strong>demo.robot</strong><button data-replay>Neu tippen</button><button data-copy>Kopieren</button></div>
         <p aria-live="polite">${esc(examples[0].hint)}</p>
-        <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Robot-Test bearbeiten" rows="8">${esc(examples[0].code)}</textarea>
-        <div role="status">Unter *** Test Cases *** einfügen und die EXE erneut starten.</div>
+        <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Robot-Test bearbeiten" rows="${examples[0].code.split('\n').length}">${esc(examples[0].code)}</textarea>
+        <div role="status">Unter „Test Cases“ einfügen, speichern und die EXE erneut starten.</div>
       </div>
     </div>
   </section>`;
