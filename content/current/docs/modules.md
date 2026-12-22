@@ -164,6 +164,32 @@ entity declarations are rejected. XML schema validation is outside this module.
 
 ## PDF Comparison And Masks
 
+### Rechnungen auf Inhalt und Layout prüfen
+
+Stimmt die Summe auf der Rechnung mit der Bestellung überein? Mit `pdf-text`
+vergleichst du den auslesbaren Text mit einer freigegebenen Vorlage. Ist der
+Betrag korrekt, aber beim Druck abgeschnitten, zeigt `pdf-visual` die
+Abweichung im Seitenbild. Bei Scans kannst du so auch ohne Textebene prüfen,
+ob sich die Darstellung geändert hat.
+
+Maskiere gezielt das Erstellungsdatum und lass den Rechnungsbetrag sichtbar.
+So kannst du dieselbe Vorlage bei jedem Testlauf wiederverwenden. Beide
+Vergleiche laufen auch in der CI-Pipeline ohne grafische Oberfläche.
+
+### Unterschiede im PDF-Dashboard finden
+
+[PDF-Dashboard öffnen · Demolauf 67](https://test-automation-pts.github.io/playbot-demo-reports/runs/38771222987-1/pdf/) · [Direkt zum Farbvergleich](https://test-automation-pts.github.io/playbot-demo-reports/runs/38771222987-1/pdf/#graphic-color-changes-fail-visual-comparison-355893fc)
+
+[![PDF-Dashboard von Lauf 67 mit Verlauf, Filtern und ausgewähltem Farbvergleich. Alle 12 Tests bestanden, 6 fanden Unterschiede.](../presentation/images/pdf-dashboard-67.png)](https://test-automation-pts.github.io/playbot-demo-reports/runs/38771222987-1/pdf/)
+
+Wähle unter **Comparison** den Filter **Different**. So findest du in Lauf 67
+die sechs Tests mit Abweichungen. Öffne den Farbvergleich und sieh dir unter
+**Result evidence** Vorlage, Ergebnis und markierte Unterschiede nebeneinander an.
+Das Rechteck ist blau statt rot. Der Test besteht, weil er genau diesen
+Farbwechsel erkennen soll. Über **Run trend** kannst du frühere Läufe öffnen.
+
+### Vergleich im Test einrichten
+
 Use `pdf-text` to compare extractable text and `pdf-visual` to compare rendered
 pixels, including images, colors and layout. Both work without a display. A
 text-only comparison does not recognize scanned text; choose visual comparison
@@ -350,6 +376,43 @@ or business capabilities. Categories classify **failures** (API contract, PDF,
 JSON/XML, database, UI, infrastructure, fallback). A completely green report has no
 failure categories to display. Supply `--categories custom.json` to override the
 ordered defaults. This follows the [Allure categories format](https://allurereport.org/docs/how-it-works-categories-file/).
+
+## Datenbanken
+
+### Wurde die Bestellung genau einmal gespeichert?
+
+Nach dem Kauf zeigt der Browser eine Bestätigung. Mit dem Modul `database`
+prüfst du im selben Test, was in PostgreSQL, MySQL oder Oracle angekommen ist.
+Verwende dafür die Bestellnummer aus der API-Antwort.
+
+1. **Eintrag finden.** Frage alle Zeilen zur Bestellnummer ab. Kein Treffer
+   bedeutet, dass die Bestellung zum Prüfzeitpunkt fehlt. Zwei Treffer zeigen
+   eine doppelte Buchung, selbst wenn beide denselben Betrag haben.
+2. **Betrag und Status prüfen.** Vergleiche die gespeicherte Summe mit dem
+   Warenkorb und den Zahlungsstatus mit der erwarteten Antwort des Zahlungsdienstes.
+3. **Fehler eingrenzen.** Stehen im Warenkorb und in der Datenbank 49,90 €,
+   auf der Rechnung aber 59,90 €, kannst du gezielt prüfen, wie die Rechnung
+   aus den gespeicherten Daten entsteht.
+
+### Beispiel mit Robot Framework
+
+Das Beispiel setzt eine offene Verbindung voraus. Die Beispieltabelle
+`orders` speichert Beträge in Cent. Ersetze Tabellenname, Spalten und
+Beispielwerte durch die Angaben aus deinem Test.
+
+```robotframework
+${rows}=    Query    SELECT total_cents, status FROM orders WHERE order_no = 'B-4711'
+Length Should Be    ${rows}    1
+Should Be Equal As Integers    ${rows}[0][0]    4990
+Should Be Equal    ${rows}[0][1]    PAID
+```
+
+Playbot liefert die Datenbanktreiber und die Keywords zum Verbinden, Abfragen
+und Schließen der Verbindung. Für Oracle genügt der Thin-Modus ohne lokale
+Oracle-Client-Installation. Dein Team legt die SQL-Abfragen und Erwartungen
+im Testprojekt fest. Zugangsdaten übergibst du erst zur Laufzeit.
+
+### DatabaseLibrary
 
 `database` exports the existing [DatabaseLibrary API](https://docs.robotframework.org/docs/different_libraries/database):
 `Connect To Database`, `Query`, `Execute SQL String`, `Check Row Count`, and
