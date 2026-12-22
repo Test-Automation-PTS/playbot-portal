@@ -39,8 +39,11 @@ The current homepage reads `landing` from the framework's
 `presentation/portal.json`. Its sample screenshots and links refer to the
 same archived run and attempt, independently of the latest dashboard.
 Update the two screenshots, descriptions and run identifiers together.
-Windows preview links require access to the private project. The build
-artifact is temporary. Replace the build link when a new package ships.
+Windows preview downloads require access to the private project. Both EXEs
+and their checksums live on a private GitHub prerelease. When a new preview
+ships, update `landing.windows.previewTag` (format `windows-preview-<commit>`)
+and the presentation links in the framework, then export again. Keep the
+installer files out of the public site.
 Release archives retain their technical entry pages.
 
 The landing page hosts Manrope locally under the [SIL Open Font License](assets/manrope-license.txt).
