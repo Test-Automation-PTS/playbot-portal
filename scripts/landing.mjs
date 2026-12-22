@@ -57,6 +57,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
   <meta name="description" content="${esc(summary)}">
   <link rel="icon" href="assets/playbot.svg">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/manrope-extrabold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/landing.css">
   <script defer src="assets/app.js"></script>
 </head>

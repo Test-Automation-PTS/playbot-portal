@@ -128,7 +128,8 @@ export function build({ content = join(root, 'content'), output = join(root, 'di
       write('presentation/images/index.html', shell('Präsentationsbilder', `<h1>Die Demo in Bildern</h1><article class="prose">${gallery}</article>`, 'presentation/images/index.html'));
     }
   }
-  for (const name of ['style.css', 'app.js', 'landing.css', 'playbot.svg', 'manrope.woff2', 'manrope-license.txt',
+  for (const name of ['style.css', 'app.js', 'landing.css', 'playbot.svg',
+    'manrope.woff2', 'manrope-bold.woff2', 'manrope-extrabold.woff2', 'manrope-license.txt',
     'robotframework.svg', 'python.svg', 'openapiinitiative.svg', 'docker.svg', 'githubactions.svg']) {
     write('assets/' + name, readFileSync(join(root, 'assets', name)));
   }
