@@ -38,17 +38,22 @@ Ein rotes Rechteck wurde blau. Playbot markiert die 12.544 geänderten Pixel. De
 ## Windows-Schnellstart (Unreleased)
 
 Melde dich mit einem GitHub-Konto an, das Zugriff auf das private Playbot-Projekt
-hat. Die [Windows-Vorschau mit Anleitung und Prüfsummen](https://github.com/Test-Automation-PTS/playbot/releases/tag/windows-preview-d0d2988)
+hat. Die [Windows-Vorschau mit Anleitung und Prüfsummen](https://github.com/Test-Automation-PTS/playbot/releases/tag/windows-preview-7e8bc96)
 enthält zwei unsignierte Starter für Windows x64. Du brauchst nur einen davon.
 
-1. Lade [Playbot-Online.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-d0d2988/Playbot-Online.exe)
-   oder für einen PC ohne Internet [Playbot-Offline.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-d0d2988/Playbot-Offline.exe)
-   herunter. Öffne die EXE, um die Installation und die ersten Tests zu starten.
+1. Öffne [Playbot-Online.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-7e8bc96/Playbot-Online.exe)
+   (unter 1 MB). Beim ersten Start lädt sie mehrere hundert MB von den offiziellen
+   Anbietern nach. Dazu gehören Python, Node.js, die Testbibliotheken, Chromium
+   und die Erweiterungen für das Playbot-Profil. Ein vorhandenes VS Code wird verwendet.
+   Für Rechner ohne Internet nimm [Playbot-Offline.exe](https://github.com/Test-Automation-PTS/playbot/releases/download/windows-preview-7e8bc96/Playbot-Offline.exe).
    Python, Node.js und Chromium bleiben von deinen Systeminstallationen getrennt.
 2. Der HTML-Bericht zeigt drei Tests der lokalen Notiz-App. Sie prüfen das
    Formular, den Status der API und das Speichern einer Notiz über Web und API.
 3. Ändere in VS Code den Text in `demo.robot`, speichere und starte die EXE
-   erneut. Bei gleicher Playbot-Version behältst du deine Änderungen.
+   erneut. Bei gleicher Playbot-Version behältst du deine Änderungen und die eingerichtete Umgebung.
+
+Die neue Vorschau verwendet den Ordner `0.0.0.dev1`. Eigene Tests aus der
+Vorschau `0.0.0.dev0` bleiben im alten Ordner und werden nicht automatisch übernommen.
 
 ## Dein erster eigener Test
 

@@ -80,11 +80,11 @@
     "windows": {
       "title": "Playbot installieren",
       "availability": "Melde dich für den Download mit einem GitHub-Konto an, das Zugriff auf das private Playbot-Projekt hat.",
-      "previewTag": "windows-preview-d0d2988",
+      "previewTag": "windows-preview-7e8bc96",
       "steps": [
         [
           "Installation starten",
-          "Öffne nach dem Download Playbot-Online.exe. Für einen PC ohne Internet wähle die Offline-Version und öffne Playbot-Offline.exe."
+          "Öffne Playbot-Online.exe (unter 1 MB). Beim ersten Start lädt sie mehrere hundert MB aus offiziellen Quellen nach. Ohne Internet nutze Playbot-Offline.exe."
         ],
         [
           "Testbericht ansehen",
@@ -147,5 +147,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "65334549bb609c3f0faef2d04130cd3fdfd07f34"
+  "source_revision": "83ec34a46d95434a6eb9d383c81f89cfa6fcc45f"
 }
