@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { build, demoArchive, renderMarkdown, readReport, reportForVersion, root } from '../scripts/build.mjs';
+import { build, demoArchive, escape, renderMarkdown, readReport, reportForVersion, root } from '../scripts/build.mjs';
 import { landingPage } from '../scripts/landing.mjs';
 
 test('Markdown keeps code literal, disallows scripts and rewrites local documentation links', () => {
@@ -53,6 +53,26 @@ test('Current overview retains public examples and identifies the private Window
   assert.match(html, /GitHub.*privat/);
   assert.match(html, /demo\.robot/);
   assert.match(html, /erneut/);
+});
+test('CI/CD connects the guide and the exact Allure attempt without inventing report links', t => {
+  const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
+  if (!manifest.landing) return t.skip('Legacy framework export');
+  const { pipeline, demo } = manifest.landing;
+  const archive = `runs/${demo.run}-${demo.attempt}/`;
+  const html = landingPage(manifest, archive, '', escape);
+  assert.match(html, /href="#cicd">CI\/CD<\/a>/);
+  const section = html.match(/<section [^>]*id="cicd"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  for (const stage of [pipeline.trigger, pipeline.run, pipeline.xray, pipeline.allure, pipeline.gate]) {
+    assert.ok(section.includes(escape(stage.title)));
+    assert.ok(section.includes(escape(stage.text)));
+  }
+  assert.match(section, /href="presentation\/index.html#xray-export"/);
+  assert.match(section, /href="presentation\/index.html#cicd-pipeline"/);
+  assert.ok(section.includes(`href="${archive}allure/"`));
+  assert.doesNotMatch(landingPage(manifest, null, '', escape), /href="[^"]*allure\/"/);
+  delete manifest.landing.pipeline;
+  assert.doesNotMatch(landingPage(manifest, archive, '', escape), /(?:href="#|id=")cicd"/);
 });
 test('Windows quickstart downloads individual private EXEs before the installation steps', t => {
   const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
@@ -129,7 +149,7 @@ test('Windows tutorial and editable examples stay in sync', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'content/manifest.json'), 'utf8'));
   if (!manifest.landing?.examples) return;
   const html = landingPage(manifest, null, '', String);
-  const guide = readFileSync(join(root, 'content/current/presentation/README.md'), 'utf8');
+  const guide = readFileSync(join(root, 'content/current/presentation/README.md'), 'utf8').replaceAll('\r\n', '\n');
   assert.match(html, /href="presentation\/index.html#dein-erster-eigener-test"/);
   assert.ok(guide.includes(manifest.landing.examples[0].code));
   assert.equal(html.match(/data-code=/g).length, 3);

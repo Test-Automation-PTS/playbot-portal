@@ -20,6 +20,92 @@ Prüfe [in der Datenbank](../docs/modules.md#datenbanken), ob genau eine Buchung
 Vergleiche anschließend [Text und Layout der PDF-Rechnung](../docs/modules.md#pdf-comparison-and-masks) mit der Vorlage. So lässt sich eingrenzen, in welchem Schritt die Abweichung
 entstanden ist. Dein Team pflegt die fachlichen Regeln im eigenen Projekt.
 
+## CI/CD-Pipeline
+
+Angenommen, dein Team ändert die Rabattberechnung. Ein Test vergleicht den
+Endpreis im Warenkorb mit dem Betrag auf der PDF-Rechnung. So kannst du die
+Änderung vor dem Deployment prüfen.
+
+### GitHub Actions und Docker
+
+Starte den Workflow im Projekt bei einem Push oder Pull Request. Verwende
+das [Docker-Image aus dem Release-Manifest](../docs/customer.md#2-choose-and-pin-a-profile)
+mit festem Digest. Aktiviere neben den Modulen für deine Tests auch
+`parallel` und `allure`. Falls du Xray nutzt, richte vor dem ersten Lauf
+das [Modul `xray`](#xray-export) ein. Prüfe im Linux-Container zuerst die
+Konfiguration und führe dann unabhängige Testsuiten parallel aus.
+Im Beispiel teilen sich die Tests keine Ressourcen und brauchen daher
+keinen PabotLib-Server.
+
+```bash
+playbot doctor --config config/playbot.toml
+playbot run --config config/playbot.toml --parallel --processes 2 -- \
+  --no-pabotlib --outputdir reports --xunit junit.xml \
+  --listener allure_robotframework:reports/allure-results robot/tests
+```
+
+Lege die folgenden Berichtsschritte so an, dass sie auch nach einem
+fehlgeschlagenen Test laufen. Bewahre dabei den Fehlerstatus des Testjobs.
+
+### Xray-Export
+
+Ergänze `xray` in `active_modules`. Verknüpfe in `config/playbot.toml`
+unter `[modules.xray]` die Projektdatei
+mit `config = "modules/xray.toml"`. So kann `config/modules/xray.toml`
+für einen Offline-Export aussehen. Ersetze die Beispieladressen und den
+Projektschlüssel durch die Werte deines Projekts.
+
+```toml
+schema_version = 1
+
+[xray]
+api_base_url = "https://xray.example/api/v2"
+jira_base_url = "https://jira.example"
+project_key = "SHOP"
+client_id_env = "XRAY_CLIENT_ID"
+client_secret_env = "XRAY_CLIENT_SECRET"
+upload_enabled = false
+```
+
+Gib dem Robot-Test den Schlüssel seines Testfalls in Jira, zum Beispiel
+`[Tags]    test_key=SHOP-42`. Der JSON-Export berücksichtigt nur Tests mit
+einem `test_key`.
+
+```bash
+playbot xray --config config/playbot.toml export-json \
+  --output-xml reports/output.xml --out reports/xray.json --include-evidence false
+```
+
+Speichere `reports/xray.json` als Artefakt des Laufs. Der Export funktioniert
+offline ohne Zugangsdaten. Für eine automatische Rückmeldung an Xray
+aktivierst du den Upload im Projekt, hinterlegst die Zugangsdaten als
+CI-Secrets und richtest einen separaten Upload-Schritt ein.
+
+### Allure-Bericht
+
+Der Allure-Listener sammelt die Ergebnisse während des Testlaufs. Erzeuge
+daraus den HTML-Bericht und [veröffentliche ihn über deine Pipeline](../docs/customer.md#6-publish-reports).
+
+```bash
+playbot allure normalize --allure-results reports/allure-results
+playbot allure generate --allure-results reports/allure-results --output reports/allure-report
+```
+
+Wenn du den Bericht lokal unter Windows mit der Allure-2-Batchdatei
+erzeugst, verwende für den letzten Schritt
+`allure.bat generate reports/allure-results -o reports/allure-report --clean`.
+
+Öffne in Allure unter **Suites** den fehlgeschlagenen Test. Prüfe am
+Vergleichsschritt, welchen Betrag der Test erwartet und welchen er auf der
+Rechnung gelesen hat.
+
+### Freigabe vor dem Deployment
+
+Lege den Testjob als Voraussetzung für das Deployment fest. Werte seinen
+Status und die Pflichtprüfungen in `reports/junit.xml` aus. Fehlt der
+Preisvergleich oder schlägt er fehl, bleibt das Deployment gesperrt.
+Die Berichte helfen deinem Team bei der Fehlersuche.
+
 ## Zwei Einblicke in den Demolauf 67
 
 Beide Bilder stammen aus demselben öffentlichen Lauf vom 15. Oktober 2026

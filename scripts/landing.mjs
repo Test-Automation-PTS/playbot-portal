@@ -42,8 +42,36 @@ function demoPanel(kind, demo, archive, esc) {
   </article>`;
 }
 
+function pipelineSection(pipeline, demo, archive, esc) {
+  if (!pipeline) return '';
+  const { trigger, run, xray, allure, gate } = pipeline;
+  const guide = 'presentation/index.html';
+  const node = (step, mark, link = '') => `<div class="pipeline-node">
+    <span class="pipeline-icon">${mark === 'chart' ? icon('chart') : `<img src="assets/${mark}.svg" alt="" width="29" height="29">`}</span>
+    <div><h3>${esc(step.title)}</h3><p>${esc(step.text)}</p>${link}</div>
+  </div>`;
+  return `<section class="pipeline" id="cicd" aria-labelledby="pipeline-title"><div class="wrap band">
+    <p class="kicker">${esc(pipeline.label)}</p>
+    <h2 id="pipeline-title">${esc(pipeline.title)}</h2>
+    <p class="sub">${esc(pipeline.example)}</p>
+    <div class="pipeline-flow">
+      ${node(trigger, 'githubactions')}
+      ${node(run, 'docker')}
+      <div class="pipeline-results">
+        ${node(xray, 'xray', `<a class="more" href="${guide}#xray-export">${esc(xray.link)} ${icon('arrow')}</a>`)}
+        ${node(allure, 'chart', archive ? `<a class="more" href="${esc(archive)}allure/">${esc(allure.link.replace('{number}', demo.number))} ${icon('open')}</a>` : '')}
+      </div>
+    </div>
+    <div class="pipeline-gate">
+      ${icon('ci')}
+      <div><h3>${esc(gate.title)}</h3><p>${esc(gate.text)}</p></div>
+      <a class="action" href="${guide}#cicd-pipeline">${esc(gate.link)} ${icon('arrow')}</a>
+    </div>
+  </div></section>`;
+}
+
 export function landingPage(manifest, archive, versionOptions, esc) {
-  const { headline, summary, capabilities, demo, windows } = manifest.landing;
+  const { headline, summary, capabilities, pipeline, demo, windows } = manifest.landing;
   if (typeof windows.previewTag !== 'string' || !/^windows-preview-[a-f0-9]{7,40}$/.test(windows.previewTag)) {
     throw new Error('Invalid Windows preview tag');
   }
@@ -70,6 +98,7 @@ export function landingPage(manifest, archive, versionOptions, esc) {
     <button id="toggle" type="button" aria-label="Menü" aria-expanded="false" aria-controls="navigation" hidden>${icon('menu')}</button>
     <nav id="navigation" aria-label="Hauptnavigation">
       <a href="#funktionen">Funktionen</a>
+      ${pipeline ? '<a href="#cicd">CI/CD</a>' : ''}
       <a href="#demo">Demo-Berichte</a>
       <a href="#schnellstart">Schnellstart</a>
       <a href="releases.html">Releases</a>
@@ -100,13 +129,14 @@ export function landingPage(manifest, archive, versionOptions, esc) {
       <h2>Vom ersten Klick bis zur Rechnung</h2>
       <p class="sub">So kannst du mit Playbot eine Bestellung durchgängig prüfen.</p>
       <div class="features">
-        ${capabilities.map(([title,text,anchor], i) => `<a class="feature ${capabilityIcons[i]}" href="docs/modules.html#${esc(anchor)}">
+        ${capabilities.map(([title,text,anchor], i) => `<a class="feature ${capabilityIcons[i]}" href="${pipeline && capabilityIcons[i] === 'ci' ? '#cicd' : 'docs/modules.html#' + esc(anchor)}">
           <span>${icon(capabilityIcons[i])}</span>${icon('arrow')}
           <h3>${esc(title)}</h3><p>${esc(text)}</p>
         </a>`).join('')}
       </div>
       <a class="more" href="docs/modules.html#module-matrix">Alle Module entdecken ${icon('arrow')}</a>
     </section>
+    ${pipelineSection(pipeline, demo, archive, esc)}
     <section class="proof" id="demo"><div class="wrap band">
       <p class="kicker">Demo-Berichte</p>
       <h2>Was hat der Test gefunden?</h2>
