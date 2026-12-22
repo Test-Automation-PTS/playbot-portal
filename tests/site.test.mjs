@@ -49,6 +49,7 @@ test('Current overview retains public examples and identifies the private Window
   assert.match(html, /Originalbericht ist im Archiv nicht verfügbar/);
   assert.doesNotMatch(html, /href="(?:null|undefined|allure\/|pdf\/)/);
   assert.match(html, /Windows x64 · Vorschau/);
+  assert.match(html, /<img src="assets\/xray\.svg"[^>]*>Xray<\/li>/);
   assert.match(html, /privat.*GitHub/);
   assert.match(html, /demo\.robot/);
   assert.match(html, /erneut/);

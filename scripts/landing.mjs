@@ -14,7 +14,7 @@ const icons = {
   chart: '<path d="M4 20v-8m8 8V4m8 16V9" stroke-width="3"/>'
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
-const technologies = { robotframework:'Robot Framework', python:'Python', openapiinitiative:'OpenAPI', docker:'Docker', githubactions:'GitHub Actions' };
+const technologies = { robotframework:'Robot Framework', python:'Python', openapiinitiative:'OpenAPI', docker:'Docker', githubactions:'GitHub Actions', xray:'Xray' };
 const capabilityIcons = ['browser','api','data','braces','file','ci'];
 const brand = `<a href="index.html" class="brand"><img src="assets/playbot.svg" width="42" height="42" alt="">Playbot</a>`;
 

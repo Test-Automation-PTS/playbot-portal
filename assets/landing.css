@@ -184,7 +184,7 @@ select {padding:9px 14px;border:1px solid #b5c9c4;background:white;border-radius
   .art {width:min(85%,430px);margin:29px auto 0}
   .intro {background:radial-gradient(ellipse 80% 47% at 50% 77%,#c8f6e8,transparent),#f6fcf9}
   .intro::before {mask-image:radial-gradient(ellipse 70% 41% at 50% 75%,black,transparent)}
-  .tech ul {flex-wrap:wrap;justify-content:center;gap:21px 32px;padding:27px 0}
+  .tech ul {display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-evenly;gap:21px 18px;padding:27px 0}
   .features {grid-template-columns:1fr 1fr;gap:15px}
   .example,.starter {grid-template-columns:minmax(0,1fr);gap:30px;max-width:640px;margin-inline:auto}
   .description {text-align:center}
@@ -209,7 +209,7 @@ select {padding:9px 14px;border:1px solid #b5c9c4;background:white;border-radius
   .action:not(.docs) {font-size:14px;padding:14px;gap:7px}
   .art {width:90%}
   .tech li {font-size:14px;gap:7px}
-  .tech ul {gap:17px 20px}
+  .tech ul {grid-template-columns:repeat(2,max-content);gap:17px 20px}
   .tech img {width:23px}
   .features {grid-template-columns:1fr;margin-top:30px}
   .feature h3 {margin-top:17px}
