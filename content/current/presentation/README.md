@@ -48,6 +48,60 @@ enthält zwei unsignierte Starter für Windows x64. Du brauchst nur einen davon.
 3. Ändere in VS Code den Text in `demo.robot`, speichere und starte die EXE
    erneut. Bei gleicher Playbot-Version behältst du deine Änderungen.
 
+## Dein erster eigener Test
+
+### 1. Windows-Starter herunterladen
+
+Melde dich mit einem freigeschalteten GitHub-Konto an. Wähle im
+[Schnellstart](https://test-automation-pts.github.io/playbot-portal/#schnellstart)
+**Playbot herunterladen** für Windows x64 mit Internetzugang. Für einen PC
+ohne Internet nutze die Offline-Version. Beide Downloads gehören zur Vorschau.
+
+![Schnellstart mit Online- und Offline-Download](images/tutorial-download.png)
+
+### 2. Die Notiz-App kennenlernen
+
+Öffne die heruntergeladene EXE. Playbot richtet die Umgebung ein und führt
+drei Tests aus. Der Browser läuft im Hintergrund. Im ersten HTML-Bericht
+sollten unter **All Tests** drei Tests bestanden sein. So sieht das Formular
+aus, das der Browser dabei öffnet.
+
+![Die lokale Notiz-App mit Textfeld und Schaltfläche Speichern](images/tutorial-app.png)
+
+### 3. Die Beschriftung prüfen
+
+Öffne in VS Code die Datei `demo.robot`. Falls sich kein Editor öffnet,
+findest du sie im Projektordner unter
+`%LOCALAPPDATA%\Playbot\WebAPI\<Version>\project`.
+Füge diesen Test im Abschnitt **Test Cases** direkt vor der Zeile
+`*** Keywords ***` ein. Lass eine Leerzeile vor und nach dem Test.
+
+```robotframework
+Der Button zeigt Speichern
+    [Teardown]    Browser.Close Browser    ALL
+    Formular öffnen
+    Browser.Get Text    button    ==    Speichern
+```
+
+Der Testname beginnt ganz links. Rücke die Schritte mit vier Leerzeichen ein
+und trenne die Argumente mit mindestens zwei Leerzeichen.
+**Formular öffnen** kommt aus der Vorlage. **Browser.Get Text** liest
+den Text des Buttons und vergleicht ihn mit **Speichern**.
+**[Teardown]** schließt den Browser auch bei einem Fehler.
+
+### 4. Ausführen und Ergebnis lesen
+
+Speichere mit **Strg + S** und starte dieselbe EXE erneut.
+Öffne im neuen Bericht **All Tests** und suche nach **Der Button zeigt Speichern**.
+Im abgebildeten lokalen Lauf der Windows-Vorschau vom 22. Dezember 2026
+bestanden alle vier Tests. Bei einem Fehler zeigt **Log** den betroffenen Schritt.
+
+![Demo Report mit vier bestandenen Tests und null Fehlern](images/tutorial-result.png)
+
+Ändere zum Ausprobieren den erwarteten Text von **Speichern** in **Senden**.
+Speichere und starte erneut. Jetzt sollte nur dein neuer Test fehlschlagen.
+Setze den Text danach zurück. [Zwei weitere Tests ausprobieren](https://test-automation-pts.github.io/playbot-portal/#mitmachen).
+
 ## Unreleased: Parallele E2E-Stage mit Zusammenfassung
 
 Das vorhandene Modul `parallel` startet unabhängige Tests über pabot. Das Modul
