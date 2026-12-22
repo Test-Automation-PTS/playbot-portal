@@ -1,4 +1,5 @@
 import MarkdownIt from 'markdown-it';
+import { landingPage } from './landing.mjs';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync, lstatSync } from 'node:fs';
 import { resolve, join, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +50,18 @@ function collectReports(source) {
 }
 export function reportForVersion(reports, version) { return reports.find(report => report.version === version); }
 
+// Keep the screenshots tied to the exact public attempt, even after newer runs arrive.
+export function demoArchive(demo, source) {
+  if (![demo.run, demo.attempt, demo.number].every(n => /^\d+$/.test(n))) throw new Error('Invalid demo identifier');
+  const path = `runs/${demo.run}-${demo.attempt}/`;
+  if (!source) return 'https://test-automation-pts.github.io/playbot-demo-reports/' + path;
+  const folder = join(source, path);
+  if (['allure/index.html', 'pdf/index.html', 'allure/widgets/environment.json', 'allure/widgets/summary.json', 'pdf/results.json'].some(file => !existsSync(join(folder, file)))) return null;
+  const run = readReport(folder);
+  if (run.run !== demo.run || run.version !== demo.version) throw new Error('Demo archive does not match the illustrated run');
+  return readJson(join(folder, 'pdf/results.json')).cases?.some(item => item.id === demo.pdf.test) ? path : null;
+}
+
 export function build({ content = join(root, 'content'), output = join(root, 'dist'), reports: reportsSource } = {}) {
   const manifest = readJson(join(content, 'manifest.json'));
   const releases = [...manifest.releases].sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
@@ -67,6 +80,12 @@ export function build({ content = join(root, 'content'), output = join(root, 'di
     const localPath = path.slice(prefix.length);
     const switchPath = localPath === 'presentation/images/index.html' ? 'presentation/index.html' : localPath;
     const versionOptions = `<option value="${base}${switchPath}" ${!release ? 'selected' : ''}>Aktuell · ${escape(manifest.latest)}</option>` + releases.map(r => `<option value="${base}versions/${r.version}/${switchPath}" ${r.version === release?.version ? 'selected' : ''}>Release ${r.version}</option>`).join('');
+    if (path === 'index.html' && manifest.landing) {
+      return landingPage(manifest, demoArchive(manifest.landing.demo, reportsSource), versionOptions, escape);
+    }
+    if (path === 'start.html' && manifest.landing) {
+      body = `<p class="notice"><a href="index.html#schnellstart">Windows-Schnellstart (Vorschau) →</a> Drei lokale Web- und API-Tests ausprobieren. Privater GitHub-Zugang erforderlich.</p>` + body;
+    }
     return `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(title)} · Playbot</title><meta name="description" content="Playbot: Entwickler-Einstieg, Präsentation, Releases und öffentliche Testberichte."><link rel="stylesheet" href="${base}assets/style.css"><script defer src="${base}assets/app.js"></script></head><body><a class="skip" href="#main">Zum Inhalt</a><div class="layout"><aside class="sidebar"><a class="brand" href="${base}index.html"><span class="mark">P<span>_</span></span>playbot<span class="brand-caption">DEVELOPER PORTAL</span></a><label class="version-label" for="version">Version ansehen</label><select id="version">${versionOptions}</select><nav aria-label="Hauptnavigation">${navigation.map(([url, label]) => `<a ${localPath === url ? 'aria-current="page"' : ''} href="${base}${prefix}${url}">${label}</a>`).join('')}</nav><div class="sidebar-bottom"><span class="dot"></span> Open documentation<br><a href="https://github.com/${escape(manifest.repository)}">Portal auf GitHub ↗</a></div></aside><div class="content"><header class="topbar"><span>Robot Framework × Playwright</span><span>${release ? 'Release-Archiv' : 'Entwicklerportal'} / ${escape(release?.version || manifest.latest)}</span></header><main id="main">${release ? `<div class="archive-note">Release-Stand ${release.version} · ${release.date}. <a href="${base}${switchPath}">Aktuellen Einstieg öffnen →</a></div>` : ''}${body}</main><footer>Playbot · Dokumentation und reale Demo-Evidenz.<br><small>Quellen: ${escape((release?.source_revision || manifest.source_revision).slice(0, 12))}. Verweise auf Framework-Code und Kundenbeispiele benötigen GitHub-Zugriff. Dieses Portal ist öffentlich.</small></footer></div>${toc}</div></body></html>`;
   }
   function cards(items) { return `<div class="cards">${items.map(([title, text, link]) => `<a class="card" href="${link}"><span class="arrow">↗</span><h3>${title}</h3><p>${text}</p></a>`).join('')}</div>`; }
@@ -109,7 +128,10 @@ export function build({ content = join(root, 'content'), output = join(root, 'di
       write('presentation/images/index.html', shell('Präsentationsbilder', `<h1>Die Demo in Bildern</h1><article class="prose">${gallery}</article>`, 'presentation/images/index.html'));
     }
   }
-  for (const name of ['style.css', 'app.js']) write('assets/' + name, readFileSync(join(root, 'assets', name)));
+  for (const name of ['style.css', 'app.js', 'landing.css', 'playbot.svg', 'manrope.woff2', 'manrope-license.txt',
+    'robotframework.svg', 'python.svg', 'openapiinitiative.svg', 'docker.svg', 'githubactions.svg']) {
+    write('assets/' + name, readFileSync(join(root, 'assets', name)));
+  }
   write('.nojekyll', '');
   write('report-provenance.json', JSON.stringify(reports, null, 2));
   if (reportsSource) {

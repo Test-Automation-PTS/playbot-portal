@@ -3,6 +3,84 @@
   "latest": "0.6.1",
   "repository": "Test-Automation-PTS/playbot-portal",
   "url": "https://test-automation-pts.github.io/playbot-portal/",
+  "landing": {
+    "headline": [
+      "Mehr testen.",
+      "Weniger Aufwand."
+    ],
+    "summary": "Mit Playbot testest du Weboberflächen, APIs, Datenbanken und PDFs in einem Durchlauf. Wiederhole deine Tests bei jedem Release und sieh im Bericht, wo etwas abweicht.",
+    "team": "Playbot und die Docker-Images werden zentral gepflegt. Dein Team behält Tests, Testdaten und fachliche Regeln im eigenen Projekt.",
+    "capabilities": [
+      [
+        "Browser & Web",
+        "Spiele eine Bestellung im Browser durch. Mit Playwright prüfst du, ob Warenkorb, Preis und Bestätigung zusammenpassen.",
+        "browser-routing-and-demonstration"
+      ],
+      [
+        "APIs & Mocks",
+        "Prüfe Antworten gegen OpenAPI und simuliere mit WireMock, was passiert, wenn der Zahlungsdienst ausfällt.",
+        "api-testing"
+      ],
+      [
+        "Datenbanken",
+        "Prüfe direkt in PostgreSQL, MySQL oder Oracle, ob die Bestellung mit dem richtigen Betrag gespeichert wurde.",
+        "reporting-and-database-capabilities"
+      ],
+      [
+        "JSON & XML",
+        "Vergleiche Bestelldaten Feld für Feld. Blende wechselnde Zeitstempel gezielt aus, damit der falsche Preis auffällt.",
+        "json-and-xml-comparison"
+      ],
+      [
+        "PDF-Vergleich",
+        "Vergleiche Rechnungstexte und Layout bis auf den Pixel. Maskiere variable Bereiche wie das Erstellungsdatum.",
+        "pdf-comparison-and-masks"
+      ],
+      [
+        "Testausführung & CI",
+        "Teste Varianten aus CSV-Dateien, führe unabhängige Tests parallel aus und nutze dieselbe Playbot-Version im Team und in der Pipeline.",
+        "module-matrix"
+      ]
+    ],
+    "demo": {
+      "run": "38771222987",
+      "attempt": 1,
+      "number": 67,
+      "date": "15.10.2026",
+      "version": "0.6.1",
+      "allure": {
+        "title": "91 Tests auf einen Blick",
+        "description": "Im Demolauf bestanden alle 91 Tests. Öffne in Allure eine der sieben Testsuiten und verfolge die einzelnen Schritte samt Status und Dauer.",
+        "alt": "Allure-Übersicht von Lauf 67 mit 91 bestandenen Tests, sieben Testsuiten und dem Verlauf früherer Läufe."
+      },
+      "pdf": {
+        "test": "graphic-color-changes-fail-visual-comparison-355893fc",
+        "title": "Gleicher Text, andere Farbe",
+        "description": "Ein rotes Rechteck wurde blau. Playbot markiert die 12.544 geänderten Pixel. Der Test ist grün, weil er genau diesen Unterschied erkennen sollte.",
+        "alt": "PDF-Vergleich in Lauf 67 mit rotem Sollwert, blauem Istwert und markierter Abweichung."
+      }
+    },
+    "windows": {
+      "title": "Dein erster Test per Doppelklick",
+      "availability": "Die Vorschau ist noch kein offizielles Release. Für die Anleitung und das zeitlich begrenzt verfügbare Testpaket brauchst du Zugriff auf das private GitHub-Projekt.",
+      "build": "https://github.com/Test-Automation-PTS/playbot/actions/runs/51018863005",
+      "steps": [
+        [
+          "Starter auswählen",
+          "Lade unter „Artifacts“ das Paket „release-evidence-windows“ herunter. Entpacke es und öffne Playbot-Online.exe oder Playbot-Offline.exe. Python, Node.js und Chromium bleiben von deinen Systeminstallationen getrennt."
+        ],
+        [
+          "Drei Tests verfolgen",
+          "Playbot prüft das Formular einer lokalen Notiz-App, den API-Status und ob die eingegebene Notiz wirklich gespeichert wurde. Der HTML-Bericht öffnet sich automatisch."
+        ],
+        [
+          "Ändern und neu starten",
+          "Ersetze in VS Code in demo.robot „Hallo Playbot“ durch „Mein erster Test“. Speichere und öffne dieselbe EXE erneut. Deine Änderungen bleiben bei gleicher Playbot-Version erhalten."
+        ]
+      ],
+      "guide": "https://github.com/Test-Automation-PTS/playbot/blob/d0d298844accde3855543c726e64e17c73184980/starter/README.md"
+    }
+  },
   "releases": [
     {
       "version": "0.6.1",
@@ -53,5 +131,5 @@
       "source_revision": "67daa501a06e9127e17c69dd996c5e152deb8ed9"
     }
   ],
-  "source_revision": "d437c5bd8ad9771b7c7162d2a533f0de135273e3"
+  "source_revision": "e5364bd96f3c08e2e649eb79d27dfecc5159a8ac"
 }
